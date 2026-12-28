@@ -107,7 +107,8 @@ f.onsubmit = async e => {
   const q = db.from("invitations");
   const res = await (now.id ? q.update(baris).eq("id", now.id) : q.insert(baris)).select().single();
   if (gagal(res.error)) return;
-  buka(res.data); alert("Tersimpan");
+  buka(res.data);
+  alert(res.data.published ? "Undangan sudah terbit. Tautan tamu:\n" + new URL("u.html?u=" + res.data.slug, location.href).href : "Tersimpan (masih draf)");
 };
 $("salin").onclick = () => {
   if (!now.published) return alert("Centang Terbitkan lalu Simpan dulu.");

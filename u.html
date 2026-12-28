@@ -28,7 +28,15 @@ function render(d) {
 }
 const q = new URLSearchParams(location.search);
 if (q.has("preview")) {
-  addEventListener("message", e => { if (e.origin === location.origin) render(e.data); });
+  document.body.classList.add("pratinjau");
+  const teks = () => [...app.querySelectorAll(".isi > *")].map(el => el.textContent);
+  addEventListener("message", e => {
+    if (e.origin !== location.origin) return;
+    const lama = teks(); render(e.data);
+    const baru = teks(), i = baru.findIndex((t, n) => t !== lama[n]);
+    // Gulir ke bagian yang sedang diubah
+    if (lama.some(Boolean) && i >= 0) app.querySelectorAll(".isi > *")[i].scrollIntoView({ block: "center" });
+  });
   render({}); parent.postMessage("siap", location.origin);
 } else {
   supabase.createClient(SUPABASE_URL, SUPABASE_KEY).rpc("get_invitation", { p_slug: q.get("u") || "" })
