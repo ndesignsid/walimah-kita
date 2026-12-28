@@ -19,3 +19,4 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('foto','foto',true,5242880,array['image/jpeg','image/png','image/webp']);
 create policy "unggah foto sendiri" on storage.objects for insert to authenticated
   with check (bucket_id = 'foto' and (storage.foldername(name))[1] = auth.uid()::text);
+grant select, insert, update, delete on table public.invitations to authenticated;

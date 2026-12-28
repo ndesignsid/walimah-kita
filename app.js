@@ -47,7 +47,7 @@ terbit.onclick = () => {
   f.requestSubmit(f.querySelector(".baris button:not([type])"));
 };
 
-const tampil = id => ["masuk","dasbor","editor"].forEach(s => $(s).hidden = s !== id);
+const tampil = id => ["awal","masuk","dasbor","editor"].forEach(s => $(s).hidden = s !== id);
 const gagal = e => e && (alert("Gagal: " + e.message), true);
 const nilai = () => ({ ...Object.fromEntries(isian.map(([k]) => [k, f.elements[k].value])), foto: now.data.foto || "" });
 let fotoSementara = null; // foto yang dipilih tetapi belum disimpan
@@ -118,4 +118,11 @@ $("auth").onsubmit = async e => {
   $("keluar").hidden = false; dasbor();
 };
 $("keluar").onclick = async () => { await db.auth.signOut(); location.reload(); };
-db.auth.getSession().then(({ data }) => { if (data.session) { $("keluar").hidden = false; dasbor(); } else tampil("masuk"); });
+// Halaman depan selalu tampil pertama
+document.querySelectorAll("[data-mulai]").forEach(el => el.onclick = async e => {
+  e.preventDefault();
+  if ((await db.auth.getSession()).data.session) dasbor(); else tampil("masuk");
+});
+document.querySelectorAll("[data-awal]").forEach(el => el.onclick = e => { e.preventDefault(); tampil("awal"); $("fitur").scrollIntoView({ behavior: "smooth" }); });
+$("logo").onclick = () => { tampil("awal"); scrollTo(0, 0); };
+db.auth.getSession().then(({ data }) => { $("keluar").hidden = !data.session; tampil("awal"); });

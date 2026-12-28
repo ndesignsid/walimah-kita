@@ -2,7 +2,27 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Walimah Kita</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><b>Walimah Kita</b><button id="keluar" class="alt" hidden>Keluar</button></header>
+<header><b id="logo" style="cursor:pointer">Walimah Kita</b><nav><a href="#fitur" data-awal>Fitur</a><a href="#" data-mulai>Masuk</a><button data-mulai>Buat undangan</button><button id="keluar" class="alt" hidden>Keluar</button></nav></header>
+<section id="awal" hidden>
+  <div class="hero">
+    <div>
+      <span class="lencana">● Undangan digital • Mudah • Islami</span>
+      <h1>Kabar walimah,<br><em>sampai</em> ke hati<br>setiap tamu.</h1>
+      <p>Susun undangan pernikahan Anda, lihat hasilnya langsung, lalu bagikan lewat satu tautan.</p>
+      <button data-mulai>Buat undangan ↗</button> <a href="#fitur" class="btn alt" data-awal>Lihat fitur</a>
+    </div>
+    <div class="pajang"><div class="kartu">
+      <small>WALIMATUL URSY</small><h2>Fulanah &amp; Fulan</h2><hr><small>SABTU, 23 JANUARI 2027</small>
+      <div class="hitung"><span><b>26</b>Hari</span><span><b>07</b>Jam</span><span><b>30</b>Menit</span></div>
+      <span class="pil">LIHAT UNDANGAN</span><p>Contoh tampilan</p>
+    </div></div>
+  </div>
+  <div id="fitur" class="fitur">
+    <div class="kotak"><h3>Pratinjau langsung</h3>Setiap perubahan langsung terlihat saat Anda mengetik.</div>
+    <div class="kotak"><h3>Isi otomatis</h3>Tempel data pemesan, formulir terisi sendiri.</div>
+    <div class="kotak"><h3>Peta dan barcode</h3>Tamu menemukan lokasi acara dengan mudah.</div>
+  </div>
+</section>
 <section id="masuk" class="tengah" hidden>
   <h1>Undangan pernikahan digital Anda</h1>
   <form id="auth" class="kotak">
