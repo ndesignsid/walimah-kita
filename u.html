@@ -12,17 +12,19 @@ function render(d) {
   const x = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, aman(v)]));
   const judul = `${x.wanitaPanggil || "Wanita"} &amp; ${x.priaPanggil || "Pria"}`;
   const acara = (n, v) => v ? `<h3>${n}</h3><p class="pre">${v}</p>` : "";
-  app.innerHTML = `<div class="undangan"><div class="sampul"><h1>${judul}</h1></div><div class="isi">
+  app.innerHTML = `<div class="undangan"><div class="sampul"><h1>${judul}</h1>${q.has("preview") ? "" : `<button id="buka">Buka undangan</button>`}</div><div class="isi" ${q.has("preview") ? "" : "hidden"}>
     <p class="arab" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <p>Dengan memohon rahmat Allah, kami mengundang Anda</p>
     <h2>${x.wanita || ""}</h2><p class="pre">${x.wanitaOrtu || ""}</p><p>&amp;</p>
     <h2>${x.pria || ""}</h2><p class="pre">${x.priaOrtu || ""}</p>
     ${acara("Akad nikah", x.akad)}<p class="pre">${x.akadAlamat || ""}</p>${acara("Resepsi", x.resepsi)}<p class="pre">${x.alamat || ""}</p><p><i class="pre">${x.ket || ""}</i></p>
     ${/^https:\/\//.test(d.maps || "") ? `<a class="btn" href="${x.maps}" target="_blank" rel="noopener">Buka peta</a><div class="qr"></div>` : ""}${acara("Denah lokasi", x.denah)}${x.turutW || x.turutP ? "<h3>Turut mengundang</h3>" : ""}${x.turutW ? `<h4>Pihak perempuan</h4><p class="pre">${x.turutW}</p>` : ""}${x.turutP ? `<h4>Pihak laki-laki</h4><p class="pre">${x.turutP}</p>` : ""}</div></div>`;
+  const buka = app.querySelector("#buka");
+  if (buka) buka.onclick = () => { const isi = app.querySelector(".isi"); isi.hidden = false; buka.hidden = true; isi.scrollIntoView({ behavior: "smooth" }); };
   const qr = app.querySelector(".qr");
   if (qr && window.qrcode) { const k = qrcode(0, "M"); k.addData(d.maps); k.make(); qr.innerHTML = k.createImgTag(4, 8); }
   if (/^(https:\/\/|blob:)/.test(d.foto || "")) app.querySelector(".sampul").style.backgroundImage =
-    `linear-gradient(transparent 55%,#000b),url(${JSON.stringify(d.foto)})`;
+    `linear-gradient(#000a,transparent 40%,transparent 75%,#0008),url(${JSON.stringify(d.foto)})`;
 }
 const q = new URLSearchParams(location.search);
 if (q.has("preview")) {

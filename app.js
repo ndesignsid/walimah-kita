@@ -87,6 +87,8 @@ function buka(r) {
 }
 $("baru").onclick = () => buka({ slug: "", published: false, data: {} });
 $("kembali").onclick = dasbor;
+// Rapikan alamat otomatis, misal "Wirda & Irham" menjadi "wirda-irham"
+f.elements.slug.onchange = e => e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 f.onsubmit = async e => {
   e.preventDefault();
   const data = nilai(), file = f.elements.foto.files[0];
