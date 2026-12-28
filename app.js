@@ -36,6 +36,17 @@ $("isiOtomatis").onclick = () => {
 };
 let now = null; // undangan yang sedang diubah
 
+// Tombol Terbitkan di samping Simpan, menggantikan kotak centang
+const terbit = document.createElement("button");
+terbit.type = "button";
+f.querySelector(".baris").append(terbit);
+f.elements.published.closest("label").hidden = true;
+terbit.onclick = () => {
+  if (!f.reportValidity()) return;
+  f.elements.published.checked = !now.published;
+  f.requestSubmit(f.querySelector(".baris button:not([type])"));
+};
+
 const tampil = id => ["masuk","dasbor","editor"].forEach(s => $(s).hidden = s !== id);
 const gagal = e => e && (alert("Gagal: " + e.message), true);
 const nilai = () => ({ ...Object.fromEntries(isian.map(([k]) => [k, f.elements[k].value])), foto: now.data.foto || "" });
@@ -61,6 +72,7 @@ async function dasbor() {
 }
 function buka(r) {
   now = r; f.reset(); tampil("editor");
+  terbit.textContent = r.published ? "Batalkan terbit" : "Terbitkan";
   f.elements.slug.value = r.slug; f.elements.published.checked = r.published;
   isian.forEach(([k]) => f.elements[k].value = r.data[k] || "");
   kirim();
