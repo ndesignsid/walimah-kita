@@ -21,3 +21,7 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;ba
 .isi{padding:56px 24px}.isi h2{font-size:30px;margin:4px 0}.isi h3{margin-top:40px;color:var(--gold);font-size:24px}
 .arab{font:28px Amiri,serif}.pre{white-space:pre-line}
 @media(max-width:800px){.editor,.undangan{grid-template-columns:1fr}.sampul{position:static;height:70vh}iframe{position:static}}
+/* Editor: formulir di kiri, pratinjau langsung di kanan */
+.editor{grid-template-columns:380px 1fr;align-items:start}
+.editor iframe{order:2;height:calc(100vh - 40px)}
+@media(max-width:800px){.editor{grid-template-columns:1fr}.editor iframe{order:0;position:sticky;top:0;height:45vh;z-index:2}}

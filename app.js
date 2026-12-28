@@ -50,7 +50,15 @@ terbit.onclick = () => {
 const tampil = id => ["masuk","dasbor","editor"].forEach(s => $(s).hidden = s !== id);
 const gagal = e => e && (alert("Gagal: " + e.message), true);
 const nilai = () => ({ ...Object.fromEntries(isian.map(([k]) => [k, f.elements[k].value])), foto: now.data.foto || "" });
-const kirim = () => $("pratinjau").contentWindow.postMessage(nilai(), location.origin);
+let fotoSementara = null; // foto yang dipilih tetapi belum disimpan
+const kirim = () => {
+  const file = f.elements.foto.files[0];
+  if (fotoSementara?.file !== file) {
+    if (fotoSementara) URL.revokeObjectURL(fotoSementara.url);
+    fotoSementara = file ? { file, url: URL.createObjectURL(file) } : null;
+  }
+  $("pratinjau").contentWindow.postMessage({ ...nilai(), ...(file && { foto: fotoSementara.url }) }, location.origin);
+};
 f.oninput = () => now && kirim();
 addEventListener("message", e => { if (e.origin === location.origin && e.data === "siap" && now) kirim(); });
 

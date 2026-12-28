@@ -21,7 +21,7 @@ function render(d) {
     ${/^https:\/\//.test(d.maps || "") ? `<a class="btn" href="${x.maps}" target="_blank" rel="noopener">Buka peta</a><div class="qr"></div>` : ""}${acara("Denah lokasi", x.denah)}${x.turutW || x.turutP ? "<h3>Turut mengundang</h3>" : ""}${x.turutW ? `<h4>Pihak perempuan</h4><p class="pre">${x.turutW}</p>` : ""}${x.turutP ? `<h4>Pihak laki-laki</h4><p class="pre">${x.turutP}</p>` : ""}</div></div>`;
   const qr = app.querySelector(".qr");
   if (qr && window.qrcode) { const k = qrcode(0, "M"); k.addData(d.maps); k.make(); qr.innerHTML = k.createImgTag(4, 8); }
-  if (/^https:\/\//.test(d.foto || "")) app.querySelector(".sampul").style.backgroundImage =
+  if (/^(https:\/\/|blob:)/.test(d.foto || "")) app.querySelector(".sampul").style.backgroundImage =
     `linear-gradient(transparent 55%,#000b),url(${JSON.stringify(d.foto)})`;
 }
 const q = new URLSearchParams(location.search);
