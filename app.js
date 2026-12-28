@@ -47,7 +47,11 @@ terbit.onclick = () => {
   f.requestSubmit(f.querySelector(".baris button:not([type])"));
 };
 
-const tampil = id => ["awal","masuk","dasbor","editor"].forEach(s => $(s).hidden = s !== id);
+const tampil = id => {
+  ["awal","masuk","dasbor","editor"].forEach(s => $(s).hidden = s !== id);
+  // Tombol halaman depan hanya muncul di halaman depan
+  document.querySelectorAll("header nav [data-mulai], header nav [data-awal]").forEach(el => el.hidden = id !== "awal");
+};
 const gagal = e => e && (alert("Gagal: " + e.message), true);
 const nilai = () => ({ ...Object.fromEntries(isian.map(([k]) => [k, f.elements[k].value])), foto: now.data.foto || "" });
 let fotoSementara = null; // foto yang dipilih tetapi belum disimpan
@@ -69,7 +73,7 @@ async function dasbor() {
   $("list").textContent = data.length ? "" : "Belum ada undangan. Tekan Buat undangan.";
   for (const r of data) {
     const d = document.createElement("div"); d.className = "kotak baris";
-    d.textContent = r.slug + (r.published ? " (terbit)" : " (draf)");
+    d.textContent = ([r.data.wanitaPanggil, r.data.priaPanggil].filter(Boolean).join(" & ") || r.slug) + (r.published ? " (terbit)" : " (draf)");
     const kotak = document.createElement("span");
     for (const [teks, aksi] of [["Ubah", () => buka(r)], ["Hapus", async () => {
       if (!confirm("Hapus " + r.slug + "?")) return;
@@ -87,8 +91,9 @@ function buka(r) {
 }
 $("baru").onclick = () => buka({ slug: "", published: false, data: {} });
 $("kembali").onclick = dasbor;
-// Rapikan alamat otomatis, misal "Wirda & Irham" menjadi "wirda-irham"
-f.elements.slug.onchange = e => e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+// Tautan dibuat otomatis dari nama panggilan, ditambah kode acak agar tidak bentrok
+const buatAlamat = d => (`${d.wanitaPanggil} ${d.priaPanggil}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "undangan")
+  + "-" + Math.random().toString(36).slice(2, 6);
 f.onsubmit = async e => {
   e.preventDefault();
   const data = nilai(), file = f.elements.foto.files[0];
@@ -98,7 +103,7 @@ f.onsubmit = async e => {
     if (gagal((await db.storage.from("foto").upload(path, file)).error)) return;
     data.foto = db.storage.from("foto").getPublicUrl(path).data.publicUrl;
   }
-  const baris = { slug: f.elements.slug.value, published: f.elements.published.checked, data };
+  const baris = { slug: now.slug || buatAlamat(data), published: f.elements.published.checked, data };
   const q = db.from("invitations");
   const res = await (now.id ? q.update(baris).eq("id", now.id) : q.insert(baris)).select().single();
   if (gagal(res.error)) return;

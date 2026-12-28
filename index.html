@@ -39,7 +39,7 @@
   <iframe id="pratinjau" src="u.html?preview=1" title="Pratinjau"></iframe>
   <form id="f" class="kotak">
     <div class="baris"><button type="button" id="kembali" class="alt">Kembali</button><button>Simpan</button></div>
-    <label>Alamat undangan (huruf kecil, angka, strip)<input name="slug" pattern="[a-z0-9\-]{3,60}" required></label>
+    <input type="hidden" name="slug">
     <div id="isian"></div>
     <label>Foto sampul (maks. 5 MB)<input name="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
     <label><input name="published" type="checkbox" style="width:auto"> Terbitkan</label>
