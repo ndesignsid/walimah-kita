@@ -12,9 +12,9 @@ function render(d) {
   const x = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, aman(v)]));
   const judul = `${x.wanitaPanggil || "Wanita"} &amp; ${x.priaPanggil || "Pria"}`;
   const acara = (n, v) => v ? `<h3>${n}</h3><p class="pre">${v}</p>` : "";
-  app.innerHTML = `<div class="undangan"><div class="sampul"><h1>${judul}</h1>${q.has("preview") ? "" : `<button id="buka">Buka undangan</button>`}</div><div class="isi" ${q.has("preview") ? "" : "hidden"}>
+  app.innerHTML = `<div class="undangan"><div class="sampul"><h1>${judul}</h1><p class="tamu">Kepada Yth.<br>Bapak/Ibu/Saudara/i<br><b>${aman(q.get("to") || (q.has("preview") ? "Nama Tamu" : ""))}</b><br>di tempat</p>${q.has("preview") ? "" : `<button id="buka">Buka undangan</button>`}</div><div class="isi" ${q.has("preview") ? "" : "hidden"}>
     <p class="arab" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-    <p>Dengan memohon rahmat Allah, kami mengundang Anda</p>
+    <p>Assalamu’alaikum Warahmatullahi Wabarakatuh</p><p>Dengan memohon rahmat Allah, kami mengundang Bapak/Ibu/Saudara/i</p>
     <h2>${x.wanita || ""}</h2><p class="pre">${x.wanitaOrtu || ""}</p><p>&amp;</p>
     <h2>${x.pria || ""}</h2><p class="pre">${x.priaOrtu || ""}</p>
     ${acara("Akad nikah", x.akad)}<p class="pre">${x.akadAlamat || ""}</p>${acara("Resepsi", x.resepsi)}<p class="pre">${x.alamat || ""}</p><p><i class="pre">${x.ket || ""}</i></p>

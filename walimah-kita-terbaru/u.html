@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undangan Pernikahan</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const app = document.getElementById("app");
+const aman = s => String(s || "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+function render(d) {
+  const x = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, aman(v)]));
+  const judul = `${x.wanitaPanggil || "Wanita"} &amp; ${x.priaPanggil || "Pria"}`;
+  const acara = (n, v) => v ? `<h3>${n}</h3><p class="pre">${v}</p>` : "";
+  app.innerHTML = `<div class="undangan"><div class="sampul"><h1>${judul}</h1><p class="tamu">Kepada Yth.<br>Bapak/Ibu/Saudara/i<br><b>${aman(q.get("to") || (q.has("preview") ? "Nama Tamu" : ""))}</b><br>di tempat</p>${q.has("preview") ? "" : `<button id="buka">Buka undangan</button>`}</div><div class="isi" ${q.has("preview") ? "" : "hidden"}>
+    <p class="arab" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p>Assalamu’alaikum Warahmatullahi Wabarakatuh</p><p>Dengan memohon rahmat Allah, kami mengundang Bapak/Ibu/Saudara/i</p>
+    <h2>${x.wanita || ""}</h2><p class="pre">${x.wanitaOrtu || ""}</p><p>&amp;</p>
+    <h2>${x.pria || ""}</h2><p class="pre">${x.priaOrtu || ""}</p>
+    ${acara("Akad nikah", x.akad)}<p class="pre">${x.akadAlamat || ""}</p>${acara("Resepsi", x.resepsi)}<p class="pre">${x.alamat || ""}</p><p><i class="pre">${x.ket || ""}</i></p>
+    ${/^https:\/\//.test(d.maps || "") ? `<a class="btn" href="${x.maps}" target="_blank" rel="noopener">Buka peta</a><div class="qr"></div>` : ""}${acara("Denah lokasi", x.denah)}${x.turutW || x.turutP ? "<h3>Turut mengundang</h3>" : ""}${x.turutW ? `<h4>Pihak perempuan</h4><p class="pre">${x.turutW}</p>` : ""}${x.turutP ? `<h4>Pihak laki-laki</h4><p class="pre">${x.turutP}</p>` : ""}</div></div>`;
+  const buka = app.querySelector("#buka");
+  if (buka) buka.onclick = () => { const isi = app.querySelector(".isi"); isi.hidden = false; buka.hidden = true; isi.scrollIntoView({ behavior: "smooth" }); };
+  const qr = app.querySelector(".qr");
+  if (qr && window.qrcode) { const k = qrcode(0, "M"); k.addData(d.maps); k.make(); qr.innerHTML = k.createImgTag(4, 8); }
+  if (/^(https:\/\/|blob:)/.test(d.foto || "")) app.querySelector(".sampul").style.backgroundImage =
+    `linear-gradient(#000a,transparent 40%,transparent 75%,#0008),url(${JSON.stringify(d.foto)})`;
+}
+const q = new URLSearchParams(location.search);
+if (q.has("preview")) {
+  document.body.classList.add("pratinjau");
+  const teks = () => [...app.querySelectorAll(".isi > *")].map(el => el.textContent);
+  addEventListener("message", e => {
+    if (e.origin !== location.origin) return;
+    const lama = teks(); render(e.data);
+    const baru = teks(), i = baru.findIndex((t, n) => t !== lama[n]);
+    // Gulir ke bagian yang sedang diubah
+    if (lama.some(Boolean) && i >= 0) app.querySelectorAll(".isi > *")[i].scrollIntoView({ block: "center" });
+  });
+  render({}); parent.postMessage("siap", location.origin);
+} else {
+  supabase.createClient(SUPABASE_URL, SUPABASE_KEY).rpc("get_invitation", { p_slug: q.get("u") || "" })
+    .then(({ data, error }) => {
+      if (data) render(data);
+      else app.innerHTML = `<div class="tengah"><h1>${error ? "Undangan gagal dimuat" : "Undangan tidak ditemukan"}</h1><p>Periksa tautan atau coba lagi.</p></div>`;
+    });
+}
+</script></body></html>

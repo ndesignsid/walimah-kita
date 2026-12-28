@@ -87,7 +87,7 @@ function buka(r) {
   terbit.textContent = r.published ? "Batalkan terbit" : "Terbitkan";
   f.elements.slug.value = r.slug; f.elements.published.checked = r.published;
   isian.forEach(([k]) => f.elements[k].value = r.data[k] || "");
-  kirim();
+  kirim(); segarkan();
 }
 $("baru").onclick = () => buka({ slug: "", published: false, data: {} });
 $("kembali").onclick = dasbor;
@@ -114,6 +114,43 @@ $("salin").onclick = () => {
   if (!now.published) return alert("Centang Terbitkan lalu Simpan dulu.");
   navigator.clipboard.writeText(new URL("u.html?u=" + now.slug, location.href).href).then(() => alert("Tautan disalin"));
 };
+// Pesan undangan per tamu
+$("salin").insertAdjacentHTML("afterend", `<h3>Kirim ke tamu</h3><label>Nama tamu<input id="tamu" placeholder="Ade Susanto & Keluarga"></label>
+  <label>Pesan undangan<textarea id="pesan" rows="10" readonly></textarea></label>
+  <button type="button" id="salinPesan">Salin pesan</button> <button type="button" id="wa" class="alt">Kirim lewat WhatsApp</button>`);
+function buatPesan() {
+  const nama = $("tamu").value.trim(), d = nilai();
+  const url = new URL("u.html", location.href);
+  url.searchParams.set("u", now.slug);
+  if (nama) url.searchParams.set("to", nama);
+  return `Kepada Yth.
+Bapak/Ibu/Saudara/i
+${nama || "(nama tamu)"}
+di tempat
+
+Assalamu’alaikum Warahmatullahi Wabarakatuh
+
+Dengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan:
+
+${d.wanitaPanggil} & ${d.priaPanggil}
+
+Detail lengkap mengenai informasi acara dapat diakses melalui undangan digital berikut:
+${now.published ? url.href : "(terbitkan dulu untuk mendapat tautan)"}
+
+Besar harapan kami atas kehadiran serta doa restu yang diberikan. Atas perhatian dan kehadirannya, kami ucapkan terima kasih.
+
+Wassalamu’alaikum Warahmatullahi Wabarakatuh`;
+}
+const segarkan = () => $("pesan").value = buatPesan();
+f.addEventListener("input", segarkan);
+$("tamu").onkeydown = e => { if (e.key === "Enter") e.preventDefault(); };
+const siapKirim = () => {
+  if (!now.published) return alert("Tekan Terbitkan dulu."), false;
+  if (!$("tamu").value.trim()) return alert("Isi nama tamu dulu."), false;
+  segarkan(); return true;
+};
+$("salinPesan").onclick = () => { if (siapKirim()) navigator.clipboard.writeText($("pesan").value).then(() => alert("Pesan disalin")); };
+$("wa").onclick = () => { if (siapKirim()) open("https://wa.me/?text=" + encodeURIComponent($("pesan").value), "_blank", "noopener"); };
 $("auth").onsubmit = async e => {
   e.preventDefault();
   const akun = { email: e.target.email.value, password: e.target.password.value };

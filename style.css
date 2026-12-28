@@ -60,3 +60,5 @@ header nav,#awal,#awal button,#awal .btn,header nav button{font-family:'DM Sans'
 .kartu{display:flex;flex-direction:column;align-items:center;min-height:540px;color:#fff;background:linear-gradient(#000b,transparent 40%,transparent 75%,#000a),url(sampul.jpg) center bottom/cover}
 .kartu h2{color:#fff}.kartu .hitung{display:none}.kartu .pil{margin-top:auto;background:#fff;color:var(--main);padding:9px 28px}
 .kartu p{color:#fff}
+.tamu{margin:0;text-shadow:0 1px 8px #000}.tamu b{font-size:22px}
+.pratinjau .sampul{height:auto;min-height:34vh}
