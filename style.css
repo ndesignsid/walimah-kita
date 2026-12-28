@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Jost:wght@400;500&display=swap');
+:root{--bg:#f7f8f5;--card:#fff;--ink:#1f2b26;--muted:#66756d;--line:#dde3de;--main:#2f5d4a;--gold:#a8843c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Jost,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.25}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+header b{font:28px 'Great Vibes',cursive;color:var(--main)}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+label{display:block;margin-bottom:10px;color:var(--muted)}
+button,.btn{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.alt{background:transparent;color:var(--main)}
+.kotak{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tengah{max-width:420px;margin:40px auto;padding:0 16px}
+.daftar{max-width:720px;margin:24px auto;padding:0 16px}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.editor{display:grid;grid-template-columns:1fr 380px;gap:20px;padding:20px}
+iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff;position:sticky;top:20px}
+.undangan{display:grid;grid-template-columns:3fr 2fr;min-height:100vh;text-align:center}
+.sampul{position:sticky;top:0;height:100vh;background:linear-gradient(160deg,#35634f,#14251e) center/cover;display:flex;align-items:flex-end;text-align:left;color:#fff;padding:32px}
+.sampul h1{font:400 52px 'Great Vibes',cursive;margin:0;text-shadow:0 2px 12px #000a}
+.isi{padding:56px 24px}.isi h2{font-size:30px;margin:4px 0}.isi h3{margin-top:40px;color:var(--gold);font-size:24px}
+.arab{font:28px Amiri,serif}.pre{white-space:pre-line}
+@media(max-width:800px){.editor,.undangan{grid-template-columns:1fr}.sampul{position:static;height:70vh}iframe{position:static}}

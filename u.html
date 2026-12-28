@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undangan Pernikahan</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const app = document.getElementById("app");
+const aman = s => String(s || "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+function render(d) {
+  const x = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, aman(v)]));
+  const judul = `${x.wanitaPanggil || "Wanita"} &amp; ${x.priaPanggil || "Pria"}`;
+  const acara = (n, v) => v ? `<h3>${n}</h3><p class="pre">${v}</p>` : "";
+  app.innerHTML = `<div class="undangan"><div class="sampul"><h1>${judul}</h1></div><div class="isi">
+    <p class="arab" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p>Dengan memohon rahmat Allah, kami mengundang Anda</p>
+    <h2>${x.wanita || ""}</h2><p class="pre">${x.wanitaOrtu || ""}</p><p>&amp;</p>
+    <h2>${x.pria || ""}</h2><p class="pre">${x.priaOrtu || ""}</p>
+    ${acara("Akad nikah", x.akad)}${acara("Resepsi", x.resepsi)}${acara("Tempat", x.alamat)}
+    ${/^https:\/\//.test(d.maps || "") ? `<a class="btn" href="${x.maps}" target="_blank" rel="noopener">Buka peta</a>` : ""}</div></div>`;
+  if (/^https:\/\//.test(d.foto || "")) app.querySelector(".sampul").style.backgroundImage =
+    `linear-gradient(transparent 55%,#000b),url(${JSON.stringify(d.foto)})`;
+}
+const q = new URLSearchParams(location.search);
+if (q.has("preview")) {
+  addEventListener("message", e => { if (e.origin === location.origin) render(e.data); });
+  render({}); parent.postMessage("siap", location.origin);
+} else {
+  supabase.createClient(SUPABASE_URL, SUPABASE_KEY).rpc("get_invitation", { p_slug: q.get("u") || "" })
+    .then(({ data, error }) => {
+      if (data) render(data);
+      else app.innerHTML = `<div class="tengah"><h1>${error ? "Undangan gagal dimuat" : "Undangan tidak ditemukan"}</h1><p>Periksa tautan atau coba lagi.</p></div>`;
+    });
+}
+</script></body></html>

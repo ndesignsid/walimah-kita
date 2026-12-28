@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walimah Kita</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>Walimah Kita</b><button id="keluar" class="alt" hidden>Keluar</button></header>
+<section id="masuk" class="tengah" hidden>
+  <h1>Undangan pernikahan digital Anda</h1>
+  <form id="auth" class="kotak">
+    <label>Email<input name="email" type="email" required></label>
+    <label>Kata sandi (minimal 8 karakter)<input name="password" type="password" minlength="8" required></label>
+    <button>Masuk</button> <button name="daftar" class="alt">Daftar akun</button>
+  </form>
+</section>
+<section id="dasbor" class="daftar" hidden>
+  <div class="baris"><h1>Undangan saya</h1><button id="baru">Buat undangan</button></div>
+  <div id="list"></div>
+</section>
+<section id="editor" class="editor" hidden>
+  <iframe id="pratinjau" src="u.html?preview=1" title="Pratinjau"></iframe>
+  <form id="f" class="kotak">
+    <div class="baris"><button type="button" id="kembali" class="alt">Kembali</button><button>Simpan</button></div>
+    <label>Alamat undangan (huruf kecil, angka, strip)<input name="slug" pattern="[a-z0-9\-]{3,60}" required></label>
+    <div id="isian"></div>
+    <label>Foto sampul (maks. 5 MB)<input name="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <label><input name="published" type="checkbox" style="width:auto"> Terbitkan</label>
+    <button type="button" id="salin" class="alt">Salin tautan tamu</button>
+  </form>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
