@@ -1,8 +1,7 @@
 # Walimah Kita (Tahap 1)
 
 ## Supabase
-1. SQL Editor: tempel seluruh isi `schema.sql`, lalu Run (cukup sekali).
-2. Project Settings > API: salin Project URL dan anon/publishable key ke `config.js`.
+Database sudah terpasang di proyek walimah-kita (`schema.sql` disimpan sebagai dokumentasi, jangan dijalankan ulang).
 
 ## GitHub Pages
 1. Buat repository Public `walimah-kita`, unggah semua file ini.
