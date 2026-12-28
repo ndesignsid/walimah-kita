@@ -1,9 +1,39 @@
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id), f = $("f");
-const isian = [["wanita","Nama lengkap mempelai wanita"],["wanitaPanggil","Nama panggilan wanita"],["wanitaOrtu","Orang tua wanita",1],
-  ["pria","Nama lengkap mempelai pria"],["priaPanggil","Nama panggilan pria"],["priaOrtu","Orang tua pria",1],
-  ["akad","Akad: hari, tanggal, jam",1],["resepsi","Resepsi: hari, tanggal, jam",1],["alamat","Alamat acara",1],["maps","Tautan Google Maps"]];
-$("isian").innerHTML = isian.map(([k, l, area]) => `<label>${l}${area ? `<textarea name="${k}" rows="2"></textarea>` : `<input name="${k}">`}</label>`).join("");
+const isian = [["pria","Nama lengkap pria"],["priaPanggil","Nama panggilan pria"],["priaOrtu","Putra keberapa dan orang tua",1],
+  ["wanita","Nama lengkap wanita"],["wanitaPanggil","Nama panggilan wanita"],["wanitaOrtu","Putri keberapa dan orang tua",1],
+  ["akad","Akad: hari, tanggal, jam",1],["akadAlamat","Alamat akad",1],["resepsi","Resepsi: hari, tanggal, jam",1],["alamat","Alamat resepsi",1],
+  ["turutW","Turut mengundang: pihak perempuan",1],["turutP","Turut mengundang: pihak laki-laki",1],["ket","Keterangan tambahan",1],
+  ["maps","Tautan Google Maps (jadi barcode)"],["denah","Denah lokasi, satu tempat per baris",1]];
+$("isian").innerHTML = `<label>Isi otomatis: tempel data dari pemesan<textarea id="tempel" rows="6"></textarea></label><p><button type="button" id="isiOtomatis" class="alt">Isi formulir</button></p>` +
+  isian.map(([k, l, area]) => `<label>${l}${area ? `<textarea name="${k}" rows="3"></textarea>` : `<input name="${k}">`}</label>`).join("");
+
+function urai(teks) {
+  const label = [["Nama Lengkap Pria","pria"],["Nama Panggilan Pria","priaPanggil"],["Putra Keberapa","priaOrtu"],
+    ["Nama Lengkap Wanita","wanita"],["Nama Panggilan Wanita","wanitaPanggil"],["Putri Keberapa","wanitaOrtu"],
+    ["Tanggal & Hari Akad","akad"],["Jam Akad","akad"],["Alamat Akad","akadAlamat"],
+    ["Tanggal & Hari Resepsi","resepsi"],["Jam Resepsi","resepsi"],["Alamat Resepsi","alamat"]];
+  const judul = [["Pihak Perempuan","turutW"],["Pihak laki","turutP"],["Keterangan Tambahan","ket"],["Link Lokasi","maps"],["Denah","denah"]];
+  const hasil = {}; let kini = null;
+  const tambah = v => { if (kini && v) hasil[kini] = hasil[kini] ? hasil[kini] + "\n" + v : v; };
+  for (const baris of teks.split("\n")) {
+    const t = baris.replace(/^[\s•*\-]+/, "").trim();
+    if (!t) continue;
+    if (/^(🔴|Calon Mempelai|Turut Mengundang)/i.test(t) || /^(Akad Nikah|Resepsi)$/i.test(t)) { kini = null; continue; }
+    const j = judul.find(([a]) => t.toLowerCase().startsWith(a.toLowerCase()));
+    if (j) { kini = j[1]; continue; }
+    const l = label.find(([a]) => t.toLowerCase().startsWith(a.toLowerCase()));
+    if (l && t.includes(":")) { kini = l[1]; tambah((l[0].startsWith("Jam") ? "Pukul " : "") + t.slice(t.indexOf(":") + 1).trim()); }
+    else tambah(t);
+  }
+  return hasil;
+}
+$("isiOtomatis").onclick = () => {
+  const hasil = urai($("tempel").value), n = Object.keys(hasil).length;
+  for (const [k, v] of Object.entries(hasil)) f.elements[k].value = v;
+  if (now) kirim();
+  alert(n ? n + " kolom terisi. Periksa lagi sebelum disimpan." : "Format tidak dikenali.");
+};
 let now = null; // undangan yang sedang diubah
 
 const tampil = id => ["masuk","dasbor","editor"].forEach(s => $(s).hidden = s !== id);
